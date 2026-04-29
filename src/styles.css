@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+.btn-primary {
+  @apply bg-orange-cta text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all hover:bg-orange-cta-hover active:scale-95;
+}
+
+.input-field {
+  @apply w-full p-4 pl-12 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-navy-light focus:border-transparent transition-all bg-white text-navy placeholder:text-gray-400;
+}
+
+/* Hide native date picker icon for a cleaner custom look */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  @apply cursor-pointer opacity-0 absolute right-0 w-full h-full;
+}
+
+.card {
+  @apply bg-white rounded-3xl shadow-soft overflow-hidden transition-all;
+}

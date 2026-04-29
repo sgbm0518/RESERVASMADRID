@@ -1,0 +1,120 @@
+<div class="max-w-4xl mx-auto px-4 py-12">
+  <div class="mb-12">
+    <h2 class="text-3xl md:text-4xl font-bold text-navy mb-4">Contáctanos</h2>
+    <p class="text-gray-500">¿Tienes dudas? Déjanos un mensaje y te responderemos en menos de 24 horas.</p>
+  </div>
+
+  <div class="card p-8 md:p-12">
+    <form [formGroup]="contactForm" (ngSubmit)="enviar()" class="space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Nombre -->
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-navy uppercase tracking-wider ml-1">Nombre Completo</label>
+          <input 
+            type="text" 
+            formControlName="nombre"
+            placeholder="Ej: Juan Perez"
+            class="input-field"
+            [class.border-red-500]="contactForm.get('nombre')?.touched && contactForm.get('nombre')?.invalid"
+          >
+          <p *ngIf="contactForm.get('nombre')?.touched && contactForm.get('nombre')?.invalid" class="text-xs text-red-500 ml-1">
+            El nombre es requerido (mínimo 3 caracteres).
+          </p>
+        </div>
+
+        <!-- Email -->
+        <div class="space-y-2">
+          <label class="text-sm font-bold text-navy uppercase tracking-wider ml-1">Correo Electrónico</label>
+          <input 
+            type="email" 
+            formControlName="email"
+            placeholder="juan@ejemplo.com"
+            class="input-field"
+            [class.border-red-500]="contactForm.get('email')?.touched && contactForm.get('email')?.invalid"
+          >
+          <p *ngIf="contactForm.get('email')?.touched && contactForm.get('email')?.invalid" class="text-xs text-red-500 ml-1">
+            Ingrese un correo electrónico válido.
+          </p>
+        </div>
+      </div>
+
+      <!-- Mensaje -->
+      <div class="space-y-2">
+        <label class="text-sm font-bold text-navy uppercase tracking-wider ml-1">Mensaje</label>
+        <textarea 
+          formControlName="mensaje"
+          rows="5"
+          placeholder="¿En qué podemos ayudarte?"
+          class="input-field resize-none"
+          [class.border-red-500]="contactForm.get('mensaje')?.touched && contactForm.get('mensaje')?.invalid"
+        ></textarea>
+        <p *ngIf="contactForm.get('mensaje')?.touched && contactForm.get('mensaje')?.invalid" class="text-xs text-red-500 ml-1">
+          El mensaje debe tener al menos 10 caracteres.
+        </p>
+      </div>
+
+      <div class="pt-4">
+        <button 
+          type="submit" 
+          class="btn-primary w-full md:w-auto px-12 flex items-center justify-center gap-2"
+        >
+          Enviar Mensaje
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Contact Info Grid -->
+  <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+    <div>
+      <div class="w-12 h-12 bg-navy/5 rounded-2xl flex items-center justify-center text-navy mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg>
+      </div>
+      <h5 class="font-bold text-navy">Llámanos</h5>
+      <p class="text-gray-500 text-sm">+57 (300) 123 4567</p>
+    </div>
+    <div>
+      <div class="w-12 h-12 bg-orange-cta/5 rounded-2xl flex items-center justify-center text-orange-cta mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      </div>
+      <h5 class="font-bold text-navy">Escríbenos</h5>
+      <p class="text-gray-500 text-sm">hola&#64;madridreservas.com</p>
+    </div>
+    <div>
+      <div class="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-green-600 mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+        </svg>
+      </div>
+      <h5 class="font-bold text-navy">Visítanos</h5>
+      <p class="text-gray-500 text-sm">Calle 123 #45-67, Madrid</p>
+    </div>
+  </div>
+
+  <!-- Success Alert -->
+  <div *ngIf="showSuccess" class="alert-success" [@fadeInOut]>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+      <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+    </svg>
+    <div>
+      <p class="font-bold">¡Mensaje enviado!</p>
+      <p class="text-sm opacity-90">Te contactaremos pronto.</p>
+    </div>
+  </div>
+
+  <!-- Error Alert -->
+  <div *ngIf="showError" class="alert-error" [@fadeInOut]>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+      <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+      <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/>
+    </svg>
+    <div>
+      <p class="font-bold">Error al enviar</p>
+      <p class="text-sm opacity-90">Inténtalo de nuevo más tarde.</p>
+    </div>
+  </div>
+</div>
